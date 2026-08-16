@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>COMEBACK OS — DopeOrca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,340..900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SIDEBAR (desktop) ============ -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <span class="brand-mark">DO</span>
+    <div class="brand-text">
+      <strong>COMEBACK OS</strong>
+      <span>DopeOrca · 90 Days</span>
+    </div>
+  </div>
+  <nav class="nav" id="mainNav">
+    <button class="nav-item active" data-view="command">Command Center</button>
+    <button class="nav-item" data-view="today">Today</button>
+    <button class="nav-item" data-view="business">Business</button>
+    <button class="nav-item" data-view="crm">CRM</button>
+    <button class="nav-item" data-view="money">Money</button>
+    <button class="nav-item" data-view="deen">Deen</button>
+    <button class="nav-item" data-view="body">Body</button>
+    <button class="nav-item" data-view="football">Football</button>
+    <button class="nav-item" data-view="grooming">Grooming</button>
+    <button class="nav-item" data-view="journal">Journal</button>
+    <button class="nav-item" data-view="progress">Progress</button>
+    <button class="nav-item" data-view="calendar90">90-Day View</button>
+    <button class="nav-item" data-view="weekly">Weekly Review</button>
+    <button class="nav-item" data-view="settings">Settings</button>
+  </nav>
+  <div class="sidebar-foot">
+    <div id="sidebarScore" class="sidebar-score">—</div>
+    <div class="sidebar-sub">Comeback Score</div>
+    <div class="live-clock" id="liveClock" style="justify-content:center; margin-top:10px;"><span class="dot-live"></span><span id="liveClockText">—</span></div>
+  </div>
+</aside>
+
+<!-- ============ TOP BAR (mobile) ============ -->
+<header class="topbar">
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="topbar-brand"><span class="brand-mark small">DO</span> COMEBACK OS</div>
+  <div class="live-clock" id="liveClockMobile"><span class="dot-live"></span><span id="liveClockTextMobile">—</span></div>
+  <div class="topbar-score" id="topbarScore">—</div>
+</header>
+
+<!-- ============ MOBILE MENU DRAWER (full nav list) ============ -->
+<div class="drawer-backdrop" id="drawerBackdrop">
+  <nav class="drawer" id="mobileDrawer">
+    <div class="drawer-head">
+      <span>Menu</span>
+      <button class="modal-close" id="drawerClose">×</button>
+    </div>
+    <button class="nav-item" data-view="command">Command Center</button>
+    <button class="nav-item" data-view="today">Today</button>
+    <button class="nav-item" data-view="business">Business</button>
+    <button class="nav-item" data-view="crm">CRM</button>
+    <button class="nav-item" data-view="money">Money</button>
+    <button class="nav-item" data-view="deen">Deen</button>
+    <button class="nav-item" data-view="body">Body</button>
+    <button class="nav-item" data-view="football">Football</button>
+    <button class="nav-item" data-view="grooming">Grooming</button>
+    <button class="nav-item" data-view="journal">Journal</button>
+    <button class="nav-item" data-view="progress">Progress</button>
+    <button class="nav-item" data-view="calendar90">90-Day View</button>
+    <button class="nav-item" data-view="weekly">Weekly Review</button>
+    <button class="nav-item" data-view="settings">Settings</button>
+  </nav>
+</div>
+
+<!-- ============ MAIN ============ -->
+<main class="main" id="main">
+
+  <!-- ---------- COMMAND CENTER ---------- -->
+  <section class="view active" id="view-command">
+    <div class="view-head">
+      <div>
+        <div class="eyebrow" id="cmdDate">—</div>
+        <h1>Day <span id="cmdDay">1</span> / 90</h1>
+      </div>
+      <div class="score-ring-wrap">
+        <canvas id="scoreRing" width="140" height="140"></canvas>
+        <div class="score-ring-label">
+          <span id="cmdScore">0</span>
+          <small>/100</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card adaptive-banner" id="adaptiveBanner"></div>
+
+    <div class="card mustwins">
+      <div class="card-title">Today's 3 Must-Wins</div>
+      <div id="mustWinsList" class="mustwins-list"></div>
+      <div class="mustwin-status" id="mustWinStatus"></div>
+    </div>
+
+    <div class="pillar-grid">
+      <div class="pillar-card" data-pillar="business">
+        <div class="pillar-head"><span class="pillar-num">01</span><span>Business</span></div>
+        <div class="pillar-row"><span>Calls</span><strong><span id="cmdCalls">0</span>/<span id="cmdCallsT">25</span></strong></div>
+        <div class="pillar-row"><span>Intl Outreach</span><strong><span id="cmdOutreach">0</span>/<span id="cmdOutreachT">50</span></strong></div>
+      </div>
+      <div class="pillar-card" data-pillar="deen">
+        <div class="pillar-head"><span class="pillar-num">02</span><span>Deen</span></div>
+        <div class="pillar-row"><span>Prayers</span><strong><span id="cmdPrayers">0</span>/5</strong></div>
+        <div class="pillar-row"><span>Quran</span><strong><span id="cmdQuran">0</span>/<span id="cmdQuranT">2</span> pg</strong></div>
+      </div>
+      <div class="pillar-card" data-pillar="body">
+        <div class="pillar-head"><span class="pillar-num">03</span><span>Body</span></div>
+        <div class="pillar-row"><span>Today's training</span><strong id="cmdBody">0/5</strong></div>
+      </div>
+      <div class="pillar-card" data-pillar="football">
+        <div class="pillar-head"><span class="pillar-num">04</span><span>Football</span></div>
+        <div class="pillar-row"><span>Session</span><strong id="cmdFootball">0/5</strong></div>
+      </div>
+      <div class="pillar-card" data-pillar="grooming">
+        <div class="pillar-head"><span class="pillar-num">05</span><span>Grooming</span></div>
+        <div class="pillar-row"><span>Checklist</span><strong id="cmdGrooming">0/6</strong></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Money</div>
+        <div class="money-mini">
+          <div><span>Savings</span><strong id="cmdSavings">₹0</strong></div>
+          <div><span>Target</span><strong>₹5,00,000</strong></div>
+          <div><span>Progress</span><strong id="cmdMoneyPct">0%</strong></div>
+        </div>
+        <div class="bar"><div class="bar-fill" id="cmdMoneyBar"></div></div>
+        <div class="reality-tag" id="cmdReality">ON TRACK</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Follow-ups Due Today</div>
+        <div id="cmdFollowups" class="followup-list"><p class="muted">No follow-ups due.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Evening Review</div>
+      <button class="btn" id="goEveningBtn">Open Evening Review</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-command" class="notes-widget" data-notes-key="command"></div>
+    </div>
+  </section>
+
+  <!-- ---------- TODAY ---------- -->
+  <section class="view" id="view-today">
+    <div class="view-head"><h1>Today</h1></div>
+
+    <div class="card">
+      <div class="card-title">Morning Check-In</div>
+      <div class="form-grid">
+        <label>Energy (1–10)<input type="number" min="1" max="10" id="miEnergy"></label>
+        <label>Today's #1 priority<input type="text" id="miPriority"></label>
+        <label>Calls planned<input type="number" id="miCalls"></label>
+        <label>Intl outreach planned<input type="number" id="miOutreach"></label>
+        <label class="full">Biggest obstacle today<input type="text" id="miObstacle"></label>
+      </div>
+      <button class="btn" id="saveMorningBtn">Save Check-In</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Today's Mission — Checklist</div>
+      <div id="todayChecklist" class="checklist"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-today" class="notes-widget" data-notes-key="today"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Energy · Focus · Mood</div>
+      <div class="form-grid">
+        <label>Energy<input type="number" min="1" max="10" id="dayEnergy"></label>
+        <label>Focus<input type="number" min="1" max="10" id="dayFocus"></label>
+        <label>Mood<input type="number" min="1" max="10" id="dayMood"></label>
+      </div>
+      <label class="full">What actually happened today?
+        <textarea id="dayWhatHappened" rows="3" placeholder="Made 18 calls, got 2 interested leads, went for football..."></textarea>
+      </label>
+      <button class="btn" id="saveDayNoteBtn">Save</button>
+    </div>
+
+    <div class="card" id="eveningCard">
+      <div class="card-title">Evening Review</div>
+      <div class="form-grid">
+        <label>Calls made<input type="number" id="evCalls"></label>
+        <label>Intl outreach<input type="number" id="evOutreach"></label>
+        <label>Demos<input type="number" id="evDemos"></label>
+        <label>Follow-ups<input type="number" id="evFollowups"></label>
+        <label>Revenue collected (₹)<input type="number" id="evRevenue"></label>
+        <label>Energy<input type="number" min="1" max="10" id="evEnergy"></label>
+        <label>Focus<input type="number" min="1" max="10" id="evFocus"></label>
+        <label>Prayed all 5?
+          <select id="evPrayed"><option value="yes">Yes</option><option value="no">No</option></select>
+        </label>
+        <label>Quran pages<input type="number" id="evQuran"></label>
+        <label>Workout done?
+          <select id="evWorkout"><option value="yes">Yes</option><option value="no">No</option></select>
+        </label>
+        <label>Football done?
+          <select id="evFootball"><option value="yes">Yes</option><option value="no">No</option></select>
+        </label>
+        <label>Grooming done?
+          <select id="evGrooming"><option value="yes">Yes</option><option value="no">No</option></select>
+        </label>
+        <label class="full">What went well?<input type="text" id="evGood"></label>
+        <label class="full">What went wrong?<input type="text" id="evBad"></label>
+        <label class="full">What should tomorrow improve?<input type="text" id="evTomorrow"></label>
+      </div>
+      <button class="btn" id="saveEveningBtn">Save Evening Review</button>
+      <div id="dayResultBanner" class="day-result"></div>
+    </div>
+  </section>
+
+  <!-- ---------- BUSINESS ---------- -->
+  <section class="view" id="view-business">
+    <div class="view-head"><h1>Business Command Center</h1></div>
+
+    <div class="counter-grid">
+      <div class="counter-card">
+        <span>Calls</span>
+        <div class="counter-row"><button class="ctr-btn" data-ctr="calls" data-d="-1">−</button><strong><span id="ctrCalls">0</span>/25</strong><button class="ctr-btn" data-ctr="calls" data-d="1">+</button></div>
+      </div>
+      <div class="counter-card">
+        <span>Intl Outreach</span>
+        <div class="counter-row"><button class="ctr-btn" data-ctr="outreach" data-d="-1">−</button><strong><span id="ctrOutreach">0</span>/50</strong><button class="ctr-btn" data-ctr="outreach" data-d="1">+</button></div>
+      </div>
+      <div class="counter-card">
+        <span>Emails Sent</span>
+        <div class="counter-row"><button class="ctr-btn" data-ctr="emails" data-d="-1">−</button><strong><span id="ctrEmails">0</span></strong><button class="ctr-btn" data-ctr="emails" data-d="1">+</button></div>
+      </div>
+      <div class="counter-card">
+        <span>Instagram DMs</span>
+        <div class="counter-row"><button class="ctr-btn" data-ctr="dms" data-d="-1">−</button><strong><span id="ctrDms">0</span></strong><button class="ctr-btn" data-ctr="dms" data-d="1">+</button></div>
+      </div>
+      <div class="counter-card">
+        <span>WhatsApp Sent</span>
+        <div class="counter-row"><button class="ctr-btn" data-ctr="wa" data-d="-1">−</button><strong><span id="ctrWa">0</span></strong><button class="ctr-btn" data-ctr="wa" data-d="1">+</button></div>
+      </div>
+      <div class="counter-card">
+        <span>Demos Offered</span>
+        <div class="counter-row"><button class="ctr-btn" data-ctr="demosOffered" data-d="-1">−</button><strong><span id="ctrDemosOffered">0</span></strong><button class="ctr-btn" data-ctr="demosOffered" data-d="1">+</button></div>
+      </div>
+      <div class="counter-card">
+        <span>Demos Accepted</span>
+        <div class="counter-row"><button class="ctr-btn" data-ctr="demosAccepted" data-d="-1">−</button><strong><span id="ctrDemosAccepted">0</span></strong><button class="ctr-btn" data-ctr="demosAccepted" data-d="1">+</button></div>
+      </div>
+      <div class="counter-card">
+        <span>Demos Sent</span>
+        <div class="counter-row"><button class="ctr-btn" data-ctr="demosSent" data-d="-1">−</button><strong><span id="ctrDemosSent">0</span></strong><button class="ctr-btn" data-ctr="demosSent" data-d="1">+</button></div>
+      </div>
+      <div class="counter-card">
+        <span>Follow-ups</span>
+        <div class="counter-row"><button class="ctr-btn" data-ctr="followups" data-d="-1">−</button><strong><span id="ctrFollowups">0</span></strong><button class="ctr-btn" data-ctr="followups" data-d="1">+</button></div>
+      </div>
+      <div class="counter-card">
+        <span>Meetings</span>
+        <div class="counter-row"><button class="ctr-btn" data-ctr="meetings" data-d="-1">−</button><strong><span id="ctrMeetings">0</span></strong><button class="ctr-btn" data-ctr="meetings" data-d="1">+</button></div>
+      </div>
+      <div class="counter-card">
+        <span>Proposals</span>
+        <div class="counter-row"><button class="ctr-btn" data-ctr="proposals" data-d="-1">−</button><strong><span id="ctrProposals">0</span></strong><button class="ctr-btn" data-ctr="proposals" data-d="1">+</button></div>
+      </div>
+      <div class="counter-card">
+        <span>Deals Closed</span>
+        <div class="counter-row"><button class="ctr-btn" data-ctr="closed" data-d="-1">−</button><strong><span id="ctrClosed">0</span></strong><button class="ctr-btn" data-ctr="closed" data-d="1">+</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Sales Funnel — Today</div>
+      <div id="funnelViz" class="funnel"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Funnel Conversion (all-time)</div>
+      <div class="stat-grid" id="funnelStats"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-business" class="notes-widget" data-notes-key="business"></div>
+    </div>
+  </section>
+
+  <!-- ---------- CRM ---------- -->
+  <section class="view" id="view-crm">
+    <div class="view-head">
+      <h1>Lead / Client CRM</h1>
+      <button class="btn" id="addLeadBtn">+ Add Lead</button>
+    </div>
+    <div class="card">
+      <div class="crm-toolbar">
+        <input type="text" id="crmSearch" placeholder="Search leads...">
+        <select id="crmStatusFilter">
+          <option value="">All statuses</option>
+          <option>New</option><option>Contacted</option><option>Interested</option>
+          <option>Demo Offered</option><option>Demo Accepted</option><option>Demo Sent</option>
+          <option>Follow-up</option><option>Meeting</option><option>Proposal</option>
+          <option>Won</option><option>Lost</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="crmTable">
+          <thead><tr>
+            <th>Business</th><th>Industry</th><th>Location</th><th>Source</th>
+            <th>Status</th><th>Next Follow-up</th><th>Value</th><th></th>
+          </tr></thead>
+          <tbody id="crmTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-crm" class="notes-widget" data-notes-key="crm"></div>
+    </div>
+  </section>
+
+  <!-- ---------- MONEY ---------- -->
+  <section class="view" id="view-money">
+    <div class="view-head"><h1>Money Command Center</h1></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Savings Goal</div>
+        <div class="stat-grid">
+          <div><span>Current Savings</span><strong id="mSavings">₹0</strong></div>
+          <div><span>Target</span><strong id="mTarget">₹5,00,000</strong></div>
+          <div><span>Remaining</span><strong id="mRemaining">₹0</strong></div>
+          <div><span>Progress</span><strong id="mProgress">0%</strong></div>
+          <div><span>Required Daily Avg</span><strong id="mDaily">₹0</strong></div>
+          <div><span>Required Weekly Avg</span><strong id="mWeekly">₹0</strong></div>
+        </div>
+        <div class="bar"><div class="bar-fill" id="mBar"></div></div>
+        <div class="reality-tag" id="mReality">ON TRACK</div>
+        <label class="full" style="margin-top:12px;">Update current savings (₹)
+          <input type="number" id="mSavingsInput">
+        </label>
+        <button class="btn" id="saveSavingsBtn">Update Savings</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Revenue Calculator</div>
+        <div id="revenueRows"></div>
+        <div class="revenue-add">
+          <input type="text" id="revClient" placeholder="Client / project name">
+          <input type="number" id="revAmount" placeholder="Amount ₹">
+          <select id="revStatus"><option value="collected">Collected</option><option value="pending">Pending</option></select>
+          <button class="btn" id="addRevenueBtn">Add</button>
+        </div>
+        <div class="stat-grid" style="margin-top:12px;">
+          <div><span>Clients Closed</span><strong id="mClients">0</strong></div>
+          <div><span>Avg Deal Value</span><strong id="mAvgDeal">₹0</strong></div>
+          <div><span>Collected</span><strong id="mCollected">₹0</strong></div>
+          <div><span>Pending</span><strong id="mPending">₹0</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-money" class="notes-widget" data-notes-key="money"></div>
+    </div>
+  </section>
+
+  <!-- ---------- DEEN ---------- -->
+  <section class="view" id="view-deen">
+    <div class="view-head"><h1>Deen</h1></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Prayer Tracker — Today</div>
+        <div id="prayerList" class="checklist"></div>
+        <div class="stat-inline">Today: <strong id="prayerCount">0/5</strong> · Streak: <strong id="prayerStreak">0 days</strong></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Quran</div>
+        <label>Pages read today
+          <input type="number" id="quranPagesInput" min="0">
+        </label>
+        <button class="btn" id="saveQuranBtn">Save</button>
+        <div class="stat-inline">Today: <strong id="quranCount">0/2</strong> · Streak: <strong id="quranStreak">0 days</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-deen" class="notes-widget" data-notes-key="deen"></div>
+    </div>
+  </section>
+
+  <!-- ---------- BODY ---------- -->
+  <section class="view" id="view-body">
+    <div class="view-head"><h1>Body</h1></div>
+    <div class="card">
+      <div class="card-title">Today's Training</div>
+      <div id="bodyChecklist" class="checklist"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Run</div>
+        <div class="form-grid">
+          <label>Distance (km)<input type="number" step="0.1" id="runDistance"></label>
+          <label>Duration (min)<input type="number" id="runDuration"></label>
+        </div>
+        <button class="btn" id="saveRunBtn">Save Run</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Bodyweight</div>
+        <label>Current weight (kg)<input type="number" step="0.1" id="bodyweightInput"></label>
+        <button class="btn" id="saveBodyweightBtn">Save</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-body" class="notes-widget" data-notes-key="body"></div>
+    </div>
+  </section>
+
+  <!-- ---------- FOOTBALL ---------- -->
+  <section class="view" id="view-football">
+    <div class="view-head"><h1>Football</h1></div>
+    <div class="card">
+      <div class="card-title">Training Session — customize today</div>
+      <div id="footballChecklist" class="checklist"></div>
+      <div class="stat-inline">Weekly Football Score: <strong id="weeklyFootballScore">0</strong></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Match Day Review (Saturday)</div>
+      <div class="form-grid">
+        <label>Goals<input type="number" id="matchGoals"></label>
+        <label>Assists<input type="number" id="matchAssists"></label>
+        <label>Successful passes<input type="number" id="matchPasses"></label>
+        <label>Mistakes<input type="number" id="matchMistakes"></label>
+        <label>Energy (1–10)<input type="number" min="1" max="10" id="matchEnergy"></label>
+        <label>Confidence (1–10)<input type="number" min="1" max="10" id="matchConfidence"></label>
+        <label class="full">What to improve next week<input type="text" id="matchImprove"></label>
+      </div>
+      <button class="btn" id="saveMatchBtn">Save Match Review</button>
+      <div id="matchHistory" class="log-history"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-football" class="notes-widget" data-notes-key="football"></div>
+    </div>
+  </section>
+
+  <!-- ---------- GROOMING ---------- -->
+  <section class="view" id="view-grooming">
+    <div class="view-head"><h1>Grooming</h1></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Daily Checklist</div>
+        <div id="groomingDaily" class="checklist"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Weekly Checklist</div>
+        <div id="groomingWeekly" class="checklist"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Grooming Score</div>
+      <div class="stat-inline">Today: <strong id="groomingScore">0%</strong></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-grooming" class="notes-widget" data-notes-key="grooming"></div>
+    </div>
+  </section>
+
+  <!-- ---------- JOURNAL ---------- -->
+  <section class="view" id="view-journal">
+    <div class="view-head"><h1>Daily Journal</h1></div>
+    <div class="card">
+      <div class="card-title" id="journalDateLabel">Today</div>
+      <textarea id="journalText" rows="8" placeholder="Write anything..."></textarea>
+      <button class="btn" id="saveJournalBtn">Save Entry</button>
+    </div>
+    <div class="card">
+      <div class="card-title">Previous Entries</div>
+      <div id="journalHistory" class="log-history"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-journal" class="notes-widget" data-notes-key="journal"></div>
+    </div>
+  </section>
+
+  <!-- ---------- PROGRESS ---------- -->
+  <section class="view" id="view-progress">
+    <div class="view-head"><h1>Progress</h1></div>
+    <div class="chart-controls">
+      <button class="chip active" data-range="7">7 Day</button>
+      <button class="chip" data-range="14">14 Day</button>
+      <button class="chip" data-range="30">30 Day</button>
+      <button class="chip" data-range="90">90 Day</button>
+    </div>
+    <div class="card">
+      <div class="card-title">Comeback Score</div>
+      <div class="chart-wrap"><canvas id="chartScore" width="800" height="220"></canvas><div class="chart-tooltip" id="tt-chartScore"></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-title">Calls</div><div class="chart-wrap"><canvas id="chartCalls" width="380" height="180"></canvas><div class="chart-tooltip" id="tt-chartCalls"></div></div></div>
+      <div class="card"><div class="card-title">Intl Outreach</div><div class="chart-wrap"><canvas id="chartOutreach" width="380" height="180"></canvas><div class="chart-tooltip" id="tt-chartOutreach"></div></div></div>
+      <div class="card"><div class="card-title">Revenue</div><div class="chart-wrap"><canvas id="chartRevenue" width="380" height="180"></canvas><div class="chart-tooltip" id="tt-chartRevenue"></div></div></div>
+      <div class="card"><div class="card-title">Prayers</div><div class="chart-wrap"><canvas id="chartPrayers" width="380" height="180"></canvas><div class="chart-tooltip" id="tt-chartPrayers"></div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-progress" class="notes-widget" data-notes-key="progress"></div>
+    </div>
+  </section>
+
+  <!-- ---------- 90-DAY VIEW ---------- -->
+  <section class="view" id="view-calendar90">
+    <div class="view-head"><h1>90-Day View</h1></div>
+    <div class="card">
+      <div class="cal90-legend">
+        <span><i class="dot won"></i>Completed</span>
+        <span><i class="dot partial"></i>Partial</span>
+        <span><i class="dot missed"></i>Missed</span>
+        <span><i class="dot future"></i>Future</span>
+      </div>
+      <div id="cal90Grid" class="cal90-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-calendar90" class="notes-widget" data-notes-key="calendar90"></div>
+    </div>
+  </section>
+
+  <!-- ---------- WEEKLY REVIEW ---------- -->
+  <section class="view" id="view-weekly">
+    <div class="view-head"><h1>Weekly Review</h1></div>
+    <div class="card">
+      <div class="card-title">Last 7 Days Summary</div>
+      <div class="stat-grid" id="weeklyStats"></div>
+    </div>
+    <div class="card">
+      <div class="form-grid">
+        <label class="full">What worked?<input type="text" id="wrWorked"></label>
+        <label class="full">What didn't?<input type="text" id="wrDidnt"></label>
+        <label class="full">What should change next week?<input type="text" id="wrChange"></label>
+      </div>
+      <button class="btn" id="saveWeeklyBtn">Save Weekly Review</button>
+      <div id="weeklyHistory" class="log-history"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notes</div>
+      <div id="notes-weekly" class="notes-widget" data-notes-key="weekly"></div>
+    </div>
+  </section>
+
+  <!-- ---------- SETTINGS ---------- -->
+  <section class="view" id="view-settings">
+    <div class="view-head"><h1>Settings</h1></div>
+
+    <div class="card">
+      <div class="card-title">Profile</div>
+      <p class="settings-section-desc">Basic identity and your daily college window.</p>
+      <div class="form-grid">
+        <label>Name<input type="text" id="setName"></label>
+        <label>Age<input type="number" id="setAge"></label>
+        <label>College start<input type="time" id="setCollegeStart"></label>
+        <label>College end<input type="time" id="setCollegeEnd"></label>
+        <label>Football match day
+          <select id="setMatchDay">
+            <option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option>
+            <option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option>
+            <option value="6" selected>Saturday</option>
+          </select>
+        </label>
+        <label>Day 1 of your 90-day run<input type="date" id="setStartDate"></label>
+      </div>
+      <p class="settings-section-desc">Changing this resets which calendar day is "Day 1" on the Command Center and 90-Day View. Past logged days keep their data either way.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Targets</div>
+      <p class="settings-section-desc">Drives your Must-Wins, Business pillar, and Money projections.</p>
+      <div class="form-grid">
+        <label>Calls/day target<input type="number" id="setCallsTarget"></label>
+        <label>Intl outreach/day target<input type="number" id="setOutreachTarget"></label>
+        <label>Local avg ticket (₹)<input type="number" id="setAvgTicket"></label>
+        <label>Intl starting price ($)<input type="number" id="setIntlPrice"></label>
+        <label>Savings goal (₹)<input type="number" id="setSavingsGoal"></label>
+        <label>Car goal (₹, included in savings)<input type="number" id="setCarGoal"></label>
+        <label>Quran pages/day<input type="number" id="setQuranTarget"></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Prayer Times</div>
+      <p class="settings-section-desc">Prayer times change by date and location — update these every few days. They are not calculated automatically from your location.</p>
+      <div class="form-grid">
+        <label>Fajr<input type="time" id="setFajr"></label>
+        <label>Dhuhr<input type="time" id="setDhuhr"></label>
+        <label>Asr<input type="time" id="setAsr"></label>
+        <label>Maghrib<input type="time" id="setMaghrib"></label>
+        <label>Isha<input type="time" id="setIsha"></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Comeback Score Weighting</div>
+      <div class="form-grid">
+        <label>Business<input type="number" id="setWBusiness"></label>
+        <label>Deen<input type="number" id="setWDeen"></label>
+        <label>Body<input type="number" id="setWBody"></label>
+        <label>Football<input type="number" id="setWFootball"></label>
+        <label>Grooming<input type="number" id="setWGrooming"></label>
+      </div>
+      <p class="muted small">Should total 100. Current total: <strong id="weightTotal">100</strong></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Theme</div>
+      <div class="theme-row">
+        <button class="chip active" data-theme="dark">Dark Premium</button>
+        <button class="chip" data-theme="contrast">High Contrast</button>
+      </div>
+    </div>
+
+    <button class="btn primary" id="saveSettingsBtn">Save Settings</button>
+
+    <div class="card">
+      <div class="card-title">Data</div>
+      <p class="settings-section-desc">Everything currently lives in this browser's local storage on this device only. Export a backup regularly — especially before clearing browser data or switching devices.</p>
+      <div class="data-row">
+        <button class="btn" id="exportDataBtn">Export Data (JSON)</button>
+        <label class="btn file-btn">Import Data<input type="file" id="importDataInput" accept="application/json" hidden></label>
+        <button class="btn danger" id="resetDataBtn">Reset All Data</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ BOTTOM NAV (mobile) ============ -->
+<nav class="bottomnav" id="bottomNav">
+  <button class="bn-item active" data-view="command">Home</button>
+  <button class="bn-item" data-view="business">Biz</button>
+  <button class="bn-item" data-view="deen">Deen</button>
+  <button class="bn-item" data-view="money">Money</button>
+  <button class="bn-item" data-view="today">Today</button>
+  <button class="bn-item" id="moreMenuBtn">More</button>
+</nav>
+
+<!-- ============ LEAD MODAL ============ -->
+<div class="modal-backdrop" id="leadModalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <span id="leadModalTitle">Add Lead</span>
+      <button class="modal-close" id="leadModalClose">×</button>
+    </div>
+    <div class="form-grid">
+      <label>Business name<input type="text" id="leadBusiness"></label>
+      <label>Industry<input type="text" id="leadIndustry"></label>
+      <label>Country<input type="text" id="leadCountry"></label>
+      <label>City<input type="text" id="leadCity"></label>
+      <label>Contact name<input type="text" id="leadContact"></label>
+      <label>Instagram<input type="text" id="leadInstagram"></label>
+      <label>Email<input type="email" id="leadEmail"></label>
+      <label>Phone<input type="text" id="leadPhone"></label>
+      <label>WhatsApp<input type="text" id="leadWhatsapp"></label>
+      <label>Lead source
+        <select id="leadSource"><option>Instagram</option><option>Google Maps</option><option>Email</option><option>WhatsApp</option><option>Cold Call</option><option>DM</option><option>Referral</option></select>
+      </label>
+      <label>Status
+        <select id="leadStatus">
+          <option>New</option><option>Contacted</option><option>Interested</option>
+          <option>Demo Offered</option><option>Demo Accepted</option><option>Demo Sent</option>
+          <option>Follow-up</option><option>Meeting</option><option>Proposal</option>
+          <option>Won</option><option>Lost</option>
+        </select>
+      </label>
+      <label>Date contacted<input type="date" id="leadDateContacted"></label>
+      <label>Next follow-up<input type="date" id="leadNextFollowup"></label>
+      <label>Potential value (₹)<input type="number" id="leadValue"></label>
+      <label class="full">Notes<textarea id="leadNotes" rows="2"></textarea></label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn danger" id="deleteLeadBtn" style="display:none;">Delete</button>
+      <button class="btn primary" id="saveLeadBtn">Save Lead</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
